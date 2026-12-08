@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動くパーツ工房（見本）｜背景なしの動くテロップをメモ1枚から</title>
+<meta name="description" content="メモを1枚書くと、背景を持たない動くテロップ・ランキング・くらべる・すうじが出てくる工房の見本。ブラウザだけで動きます。入力は外に送りません。見本の会社・人物・数字は架空です。">
+<style>
+  :root{--ink:#16242c;--sub:#54707c;--mint:#2fd3b0;--line:#dfe5e8;--paper:#fbfaf7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 70px}
+  h1{font-size:27px;font-weight:900;line-height:1.35}
+  .lead{color:var(--sub);font-weight:700;margin-top:10px;font-size:15px}
+  .warn{background:#fff6ef;border:2px solid #ffd9c0;border-radius:12px;padding:12px 16px;margin-top:16px;font-size:14px;font-weight:700}
+  h2{font-size:20px;font-weight:900;margin:34px 0 12px;padding-left:12px;border-left:6px solid var(--mint)}
+  .panel{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+  .panel > *{min-width:0}
+  @media(max-width:860px){.panel{grid-template-columns:1fr}}
+  textarea{width:100%;height:330px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13px;line-height:1.7;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;resize:vertical}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  button{font-family:inherit;font-weight:800;font-size:13px;padding:7px 13px;border-radius:999px;
+    border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .viewport{border:2px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-width:0;width:100%}
+  .bg-checker{background-image:
+    linear-gradient(45deg,#e4e8ea 25%,transparent 25%,transparent 75%,#e4e8ea 75%),
+    linear-gradient(45deg,#e4e8ea 25%,transparent 25%,transparent 75%,#e4e8ea 75%);
+    background-size:24px 24px;background-position:0 0,12px 12px;background-color:#f6f8f9}
+  .bg-footage{background:linear-gradient(145deg,#4b5a61 0%,#2b3940 46%,#554a40 100%)}
+  .bg-green{background:#00b140}
+  .holder{position:relative;width:100%;overflow:hidden}
+  #stage{transform-origin:top left}
+  .ctl{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  input[type=range]{flex:1;min-width:200px}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--sub);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:10px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px}
+  .card img,.card video{width:100%;display:block;border-radius:8px;background:#f6f8f9}
+  .card b{display:block;font-size:14px;margin-top:8px}
+  .card span{font-size:12px;color:var(--sub);font-weight:700}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+  th{background:var(--ink);color:#fff;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  footer{margin-top:44px;font-size:13px;color:var(--sub);font-weight:700;border-top:2px solid var(--line);padding-top:16px}
+  code{background:#eef3f5;padding:2px 6px;border-radius:5px;font-size:13px}
+</style>
+<style id="stagecss">
+  #stage{position:relative;overflow:hidden;
+    font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    --ink:#0f1b22; --paper:#ffffff; --mint:#2fd3b0; --warm:#ff8f5e; --sub:#9fb3bd}
+  #stage.light{--ink:#ffffff; --paper:#0f1b22; --sub:#53707f}
+  #stage *{box-sizing:border-box}
+  #stage .band{position:absolute;display:flex;align-items:center;overflow:hidden;background:var(--ink);border-radius:14px}
+  #stage .bar{position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--mint)}
+  #stage .t1{color:var(--paper);font-weight:800;letter-spacing:.01em;line-height:1.18;white-space:pre-wrap}
+  #stage .t2{color:var(--sub);font-weight:700}
+  #stage .chip{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--mint);color:#07241e;font-weight:900;border-radius:999px}
+  #stage .card{position:absolute;background:var(--ink);border-radius:18px;border:3px solid rgba(47,211,176,.35);display:flex;flex-direction:column;justify-content:center;padding:0}
+  #stage .row{position:absolute;display:flex;align-items:center;background:var(--ink);border-radius:12px}
+  #stage .num{position:absolute;color:var(--paper);font-weight:900;line-height:.92;font-variant-numeric:tabular-nums;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+  #stage .rule{position:absolute;background:var(--mint);border-radius:6px}
+  #stage .circle{position:absolute;border-radius:999px;background:var(--warm);display:flex;align-items:center;justify-content:center;color:#2a1006;font-weight:900}
+</style>
+</head><body>
+<div class="wrap">
+
+<h1>動くパーツ工房（見本）<br>メモ1枚から、背景なしの動くテロップを作る</h1>
+<div class="lead">左のメモを書き換えると、右の絵がその場で変わります。ブラウザだけで動いていて、入力したものはどこにも送っていません。</div>
+<div class="warn">見本に出てくるチャンネル名・会社名・人物・数字は、すべて架空です。実在のものではありません。</div>
+
+<h2>1. メモを書き換えて、動かしてみる</h2>
+<div class="panel">
+  <div>
+    <textarea id="memo"></textarea>
+    <div class="mono" id="err" style="color:#b4503f;margin-top:6px"></div>
+  </div>
+  <div>
+    <div class="tabs" id="types"></div>
+    <div class="tabs">
+      <button data-o="yoko" class="o on">横 1920×1080</button>
+      <button data-o="tate" class="o">縦 1080×1920</button>
+      <button data-b="checker" class="b on">下地: 透明</button>
+      <button data-b="footage" class="b">下地: 映像風</button>
+      <button data-b="green" class="b">下地: 緑</button>
+    </div>
+    <div class="viewport bg-checker" id="vp"><div class="holder" id="holder"><div id="stage"></div></div></div>
+    <div class="ctl">
+      <button id="play">再生</button>
+      <input type="range" id="scrub" min="0" max="1000" value="0">
+      <span class="mono" id="tlabel">0.00 / 0.00 秒</span>
+    </div>
+    <div class="lead" style="font-size:13px">灰色の市松は「そこが透明」という印です。書き出した素材は背景を持たないので、置くだけで下の映像が見えます。</div>
+  </div>
+</div>
+
+<h2>2. 実際に書き出した素材（工房の出力そのもの）</h2>
+<div class="lead" style="font-size:14px">下は緑背景で書き出したmp4です。緑はスマホの編集アプリで抜くための下地で、同じ素材から背景なしのmovとwebmも出ています。</div>
+<div class="grid" id="outputs"></div>
+
+<h2>3. 書き出しにかかった時間（実測）</h2>
+<div class="lead" style="font-size:14px">同じメモで3回測りました。1回の実行で7つの型×縦横の14本が出ます。</div>
+<table id="timing"></table>
+
+<h2>4. 書き出した素材を9項目で測り直した結果</h2>
+<table id="checks"></table>
+<div class="lead" style="font-size:13px">この点検が見ないもの: 編集ソフトで実際に読み込めるか、文言が案件に合っているか、絵として良いか。そこは人が見ます。</div>
+
+<footer>
+動くパーツ工房の見本ページ。ブラウザだけで動き、入力は外に送りません。<br>
+作っているもの: 背景なし（透過つき）のmov・webm、緑背景のmp4、PNG連番。使うのは Node.js と ffmpeg とブラウザだけで、追加費用は0円です。<br>
+書き出した素材を DaVinci Resolve / Premiere Pro / CapCut に読み込んだ結果は確認していません（形式の確認までです）。Windows では未確認です。
+</footer>
+</div>
+
+<script src="engine.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+  var DEFAULT = document.getElementById('memo');
+  DEFAULT.value = SITE.memo;
+  var state = { type: 'テロップ', orient: 'yoko', t: 0, playing: false };
+  var SEC = SITE.sec, SIZE = { yoko:{w:1920,h:1080}, tate:{w:1080,h:1920} };
+
+  var tabs = document.getElementById('types');
+  SITE.types.forEach(function(ty){
+    var b = document.createElement('button'); b.textContent = ty; b.dataset.t = ty;
+    if (ty === state.type) b.className = 'on';
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('click', function(e){
+    if (!e.target.dataset.t) return;
+    state.type = e.target.dataset.t;
+    [].forEach.call(tabs.children, function(c){ c.className = (c.dataset.t===state.type?'on':'') });
+    mount(); draw(0);
+  });
+  document.querySelectorAll('button.o').forEach(function(b){ b.onclick = function(){
+    state.orient = b.dataset.o;
+    document.querySelectorAll('button.o').forEach(function(x){ x.className='o'+(x===b?' on':'') });
+    mount(); draw(state.t);
+  }});
+  document.querySelectorAll('button.b').forEach(function(b){ b.onclick = function(){
+    document.querySelectorAll('button.b').forEach(function(x){ x.className='b'+(x===b?' on':'') });
+    document.getElementById('vp').className = 'viewport bg-' + b.dataset.b;
+  }});
+
+  function parseMemo(text){
+    var parts = [], cur = null;
+    text.split(/\r?\n/).forEach(function(raw){
+      var line = raw.trim(); if (!line) return;
+      if (line.indexOf('##') === 0){ cur = { type: line.replace(/^##\s*/,''), fields:{} }; parts.push(cur); return; }
+      if (line.charAt(0) === '#') return;
+      var m = line.match(/^([^:：]+)[:：]\s*(.*)$/);
+      if (m && cur){
+        var k = m[1].trim();
+        if (cur.fields[k] !== undefined) cur.fields[k] += '\n' + m[2].trim();
+        else cur.fields[k] = m[2].trim();
+      } else if (cur){
+        var ks = Object.keys(cur.fields);
+        if (ks.length) cur.fields[ks[ks.length-1]] += '\n' + line;
+      }
+    });
+    return parts;
+  }
+  function mount(){
+    var parts = parseMemo(DEFAULT.value);
+    var part = parts.filter(function(p){ return p.type === state.type })[0];
+    var err = document.getElementById('err');
+    if (!part){ err.textContent = 'メモに「## ' + state.type + '」の行が見つかりません'; return false }
+    err.textContent = '';
+    var s = SIZE[state.orient];
+    try { window.KOBO.mount(part, { w: s.w, h: s.h, green: false, theme: 'dark' }); }
+    catch (e) { err.textContent = String(e.message); return false }
+    fit(); return true;
+  }
+  function fit(){
+    var s = SIZE[state.orient], vp = document.getElementById('vp');
+    var scale = (vp.clientWidth - 4) / s.w;
+    var st = document.getElementById('stage');
+    st.style.transform = 'scale(' + scale + ')';
+    document.getElementById('holder').style.height = (s.h * scale) + 'px';
+  }
+  function draw(t){
+    state.t = t;
+    try { window.KOBO.frame(t) } catch(e){}
+    document.getElementById('scrub').value = Math.round(t*1000);
+    var sec = SEC[state.type] || 4;
+    document.getElementById('tlabel').textContent = (t*sec).toFixed(2) + ' / ' + sec.toFixed(2) + ' 秒';
+  }
+  document.getElementById('scrub').oninput = function(){ state.playing=false;
+    document.getElementById('play').textContent='再生'; draw(this.value/1000) };
+  DEFAULT.addEventListener('input', function(){ if (mount()) draw(state.t) });
+  window.addEventListener('resize', function(){ fit() });
+
+  var raf = null, startedAt = 0;
+  document.getElementById('play').onclick = function(){
+    var btn = this;
+    if (state.playing){ state.playing=false; cancelAnimationFrame(raf); btn.textContent='再生'; return }
+    state.playing = true; btn.textContent = '停止';
+    var sec = (SEC[state.type] || 4) * 1000;
+    startedAt = performance.now() - (state.t >= 0.999 ? 0 : state.t * sec);
+    (function step(now){
+      if (!state.playing) return;
+      var t = (now - startedAt) / sec;
+      if (t >= 1){ draw(1); state.playing=false; btn.textContent='再生'; return }
+      draw(t); raf = requestAnimationFrame(step);
+    })(performance.now());
+  };
+
+  // 書き出した素材
+  var g = document.getElementById('outputs');
+  SITE.outputs.forEach(function(o){
+    var d = document.createElement('div'); d.className='card';
+    d.innerHTML = '<video src="media/' + o.name + '.mp4" muted loop playsinline controls preload="metadata"></video>' +
+      '<b>' + o.ja + '（' + (o.orient==='yoko'?'横':'縦') + '）</b>' +
+      '<span>' + o.sec + '秒 / ' + o.frames + 'コマ / 緑背景mp4 ' + o.kb + 'KB</span>';
+    g.appendChild(d);
+  });
+  // 時間の表
+  var tb = document.getElementById('timing');
+  tb.innerHTML = '<tr><th>測った回</th><th>14本の合計(秒)</th><th>1本の平均(秒)</th><th>いちばん速い型</th><th>いちばん遅い型</th></tr>' +
+    SITE.timing.map(function(r){ return '<tr><td>' + r.run + '回目</td><td>' + r.all + '</td><td>' + r.avg +
+      '</td><td>' + r.fast + '</td><td>' + r.slow + '</td></tr>' }).join('');
+  // 点検の表
+  var cb = document.getElementById('checks');
+  cb.innerHTML = '<tr><th>点検項目</th><th>通った本数</th><th>測った値の例</th></tr>' +
+    SITE.checks.map(function(r){ return '<tr><td>' + r.name + '</td><td>' + r.pass + ' / ' + r.of +
+      '</td><td>' + r.example + '</td></tr>' }).join('');
+
+  mount(); draw(0);
+})();
+</script>
+</body></html>
